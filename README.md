@@ -1,4 +1,4 @@
-# microsoft
+# M365
 
 Scripts and small solutions for Microsoft 365 and other Microsoft products, one folder each. Every folder has its own README with requirements and usage.
 
