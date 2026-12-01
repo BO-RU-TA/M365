@@ -18,7 +18,8 @@ All calls are read-only. Nothing is changed in Planner, Dataverse or SharePoint.
 - Windows PowerShell 5.1
 - Microsoft `ProjectExport.psm1` (not included, get it from Microsoft)
 - `MSAL.PS` and `Microsoft.Graph.Authentication`
-- An Entra ID app registration (public client) with delegated permissions: Dynamics CRM `user_impersonation`, Microsoft Graph `Files.Read.All` and `Sites.Read.All`
+- An Entra ID app registration (public client, redirect URI `https://login.microsoftonline.com/common/oauth2/nativeclient`) with the delegated Dynamics CRM `user_impersonation` permission, used to list projects
+- Consent for Microsoft Graph `Files.Read.All` and `Sites.Read.All` for the *Microsoft Graph Command Line Tools* app: `Connect-MgGraph` runs without `-ClientId`, so attachment downloads go through that Microsoft app, not your registration
 - The Dataverse environment URL from the Power Platform admin center, e.g. `https://yourorg.crm4.dynamics.com`
 
 Some `ProjectExport.psm1` versions build snapshot file names from dates containing `/`, which fails on Windows. In a backed-up local copy of the module replace
